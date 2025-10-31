@@ -22,18 +22,16 @@ class MazeMiniMap(QtWidgets.QLabel):
 
         for r in range(rows):
             for c in range(cols):
-                if self.core.maze[r][c] == 0:  # กำแพง
+                if self.core.maze[r][c] == 0:
                     painter.fillRect(c * cell_w, r * cell_h, cell_w, cell_h, QtGui.QColor("#333"))
                 else:
                     painter.fillRect(c * cell_w, r * cell_h, cell_w, cell_h, QtGui.QColor("#1a1a1a"))
 
-        # 🔹 Player
         if self.core.player and self.core.maze:
             pr, pc = self.core.get_player_grid()
             painter.setBrush(QtGui.QColor("#00ffff"))
             painter.drawEllipse(pc * cell_w + cell_w/4, pr * cell_h + cell_h/4, cell_w/2, cell_h/2)
 
-        # 🔸 Goal
         if self.core.end:
             gr, gc = self.core.end
             painter.setBrush(QtGui.QColor("#ffcc00"))
