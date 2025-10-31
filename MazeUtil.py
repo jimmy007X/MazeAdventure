@@ -49,7 +49,7 @@ class MazeCore:
         cmds.rotate(-90, 0, 0, goal)
 
         shader = cmds.shadingNode("lambert", asShader=True, name="goal_shader")
-        cmds.setAttr(shader + ".color", 0, 1, 0, type="double3")  # สีเขียว
+        cmds.setAttr(shader + ".color", 0, 1, 0, type="double3")
         sg = cmds.sets(renderable=True, noSurfaceShader=True, empty=True, name=shader + "SG")
         cmds.connectAttr(shader + ".outColor", sg + ".surfaceShader", f=True)
         cmds.sets(goal, e=True, forceElement=sg)
