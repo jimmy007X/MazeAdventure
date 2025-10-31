@@ -63,7 +63,7 @@ class MazeCore:
         z = self.end[0] * self.cell_size
         cmds.move(x, 0.4, z, self.goal)
         cmds.setAttr(f"{self.goal}.overrideEnabled", 1)
-        cmds.setAttr(f"{self.goal}.overrideColor", 17) # สีเหลือง
+        cmds.setAttr(f"{self.goal}.overrideColor", 17)
 
     def _carve(self, r, c):
         self.maze[r][c] = 1
@@ -215,7 +215,7 @@ class MazeUI(QtWidgets.QDialog):
         layout.addLayout(btns)
 
 
-        layout.addWidget(QtWidgets.QLabel("Move Player (Use Arrow Keys):")) # ⭐️ อัปเดตข้อความ
+        layout.addWidget(QtWidgets.QLabel("Move Player (Use Arrow Keys):"))
         ctl = QtWidgets.QGridLayout()
         self.btn_up = QtWidgets.QPushButton("↑")
         self.btn_down = QtWidgets.QPushButton("↓")
@@ -290,7 +290,7 @@ class MazeUI(QtWidgets.QDialog):
             QLabel {
                 color: #ccc;
                 font-weight: bold;
-                /* font-family: Papyrus; */ /* หมายเหตุ: อาจไม่มีฟอนต์นี้ในทุกเครื่อง */
+                font-family: Papyrus;
                 font-weight: bold;
 
             }
